@@ -15,7 +15,6 @@
     --accent-hover: #1e4268;
     --tag-bg: #eef3f8;
     --tag-text: #2c5f8a;
-    --archive-bg: #f2f0ec;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -28,7 +27,6 @@
       --accent-hover: #89c0e8;
       --tag-bg: #1e2d3d;
       --tag-text: #6aace0;
-      --archive-bg: #1a191f;
     }
   }
   :root[data-theme="dark"] {
@@ -41,7 +39,6 @@
     --accent-hover: #89c0e8;
     --tag-bg: #1e2d3d;
     --tag-text: #6aace0;
-    --archive-bg: #1a191f;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.65; }
@@ -58,310 +55,358 @@
   .item-source { font-family: system-ui, sans-serif; font-size: 0.78rem; color: var(--muted); margin-bottom: 7px; }
   .item-source span { background: var(--tag-bg); color: var(--tag-text); border-radius: 3px; padding: 1px 7px; }
   .item-summary { font-size: 0.93rem; color: var(--text); line-height: 1.6; }
-  .archive-section { background: var(--archive-bg); border: 1px solid var(--border); border-radius: 8px; padding: 20px 22px; }
-  .archive-section h2 { border-bottom-color: var(--border); }
   .archive-list { list-style: none; }
-  .archive-list li { border-bottom: 1px solid var(--border); padding: 8px 0; font-family: system-ui, sans-serif; font-size: 0.9rem; }
+  .archive-list li { border-bottom: 1px solid var(--border); padding: 10px 0; font-family: system-ui, sans-serif; font-size: 0.9rem; }
   .archive-list li:last-child { border-bottom: none; }
   .archive-list a { color: var(--accent); text-decoration: none; font-weight: 600; }
   .archive-list a:hover { color: var(--accent-hover); text-decoration: underline; }
-  .archive-list .archive-topics { color: var(--muted); font-size: 0.82rem; margin-left: 8px; }
+  .archive-list .archive-topics { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
   footer { border-top: 1px solid var(--border); padding-top: 16px; font-family: system-ui, sans-serif; font-size: 0.8rem; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="wrapper">
 <header>
-  <h1>Daily Digest &mdash; 1 December 2026</h1>
-  <p class="meta">Updated automatically each morning &middot; Europe/Zurich</p>
+  <h1>Daily Digest</h1>
+  <p class="meta">Today: 2 December 2026 &middot; Europe/Zurich &middot; <a href="archive/2026-12-02.html" style="color:var(--accent);text-decoration:none;">View full digest &rarr;</a></p>
 </header>
 
 <section>
   <h2>Astronomy &amp; Space</h2>
 
   <div class="item">
-    <div class="item-title"><a href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_DR4" target="_blank" rel="noopener">ESA&rsquo;s Gaia DR4 Goes Live 2 December: ~500&nbsp;TB Covering 2.7 Billion Sources</a></div>
-    <div class="item-source"><span>ESA News</span> &middot; 1 Dec 2026</div>
-    <div class="item-summary">ESA will publicly release the fourth Gaia data catalogue on 2 December with a live event at ESAC; at roughly 500&nbsp;TB it encompasses approximately 2.7 billion sources and is expected to trigger a wave of follow-up research in stellar cartography, exoplanet demographics, and dark matter distribution.</div>
+    <div class="item-title"><a href="https://www.cosmos.esa.int/en/web/gaia/data-release-4" target="_blank" rel="noopener">ESA Gaia DR4 Released Today: 2.8 Billion Sources, 142 Billion Detections</a></div>
+    <div class="item-source"><span>ESA News</span> &middot; 2 Dec 2026</div>
+    <div class="item-summary">Gaia Data Release 4&mdash;the mission&rsquo;s first principal catalogue, covering 5.5 years of observations&mdash;went public today, delivering astrometry, photometry and spectroscopy for 2.8 billion sources along with new residual-image products and a pre-release astrometric time series for 12 objects.</div>
   </div>
 
   <div class="item">
-    <div class="item-title"><a href="https://www.nasa.gov/europa-clipper/" target="_blank" rel="noopener">Europa Clipper Performs Earth Gravity Assist on 3 December, Locks Trajectory to Jupiter</a></div>
+    <div class="item-title"><a href="https://thebayareabrief.com/articles/nasa-whats-up-december-2026-europa-geminids-supermoon-dec-1-2026" target="_blank" rel="noopener">Europa Clipper to Fly Past Earth on 3 December in Gravity-Assist Manoeuvre</a></div>
+    <div class="item-source"><span>NASA Breaking News</span> &middot; 2 Dec 2026</div>
+    <div class="item-summary">NASA&rsquo;s Europa Clipper spacecraft will execute an Earth flyby on 3 December at 20:14 UTC, using the planet&rsquo;s gravity to accelerate toward Jupiter and its icy moon; the spacecraft remains on track for arrival in 2030.</div>
+  </div>
+
+  <div class="item">
+    <div class="item-title"><a href="https://news.linxi.com.au/news/nasas-december-skywatching-guide-spans-spacecraft-meteors-and-a-supermoon" target="_blank" rel="noopener">NASA Ends Science Operations on Terra Satellite After 27 Years</a></div>
     <div class="item-source"><span>NASA Breaking News</span> &middot; 1 Dec 2026</div>
-    <div class="item-summary">NASA&rsquo;s Europa Clipper will swing past Earth on 3 December for a gravity assist manoeuvre that places the spacecraft on its final course to arrive at the Jovian system in 2030, targeting Europa&rsquo;s subsurface ocean for signs of habitability.</div>
+    <div class="item-summary">NASA ended science observations from the Terra Earth-observing satellite on 1 December, nearly 27 years after its December 1999 launch; the instrument suite had provided one of the longest continuous records of Earth&rsquo;s surface, atmosphere, and oceans from space.</div>
   </div>
 
   <div class="item">
-    <div class="item-title"><a href="https://www.esa.int/Science_Exploration/Space_Science/BepiColombo" target="_blank" rel="noopener">BepiColombo Reaches Mercury Orbit Insertion Night of 9&ndash;10 December</a></div>
-    <div class="item-source"><span>ESA News</span> &middot; 1 Dec 2026</div>
-    <div class="item-summary">The ESA/JAXA BepiColombo mission will execute its orbit insertion at Mercury on the night of 9&ndash;10 December, with the two orbiters separating to begin their independent scientific programmes investigating the planet&rsquo;s magnetic field, surface composition, and extreme thermal environment.</div>
+    <div class="item-title"><a href="https://skyandtelescope.org/astronomy-news/fcc-greenlights-controversial-plan-for-1-million-ai-data-center-satellites/" target="_blank" rel="noopener">FCC Approves SpaceX Plan for Up to One Million AI Computing Satellites</a></div>
+    <div class="item-source"><span>Sky &amp; Telescope</span> &middot; late Nov 2026</div>
+    <div class="item-summary">The FCC approved SpaceX&rsquo;s application to operate up to one million low-Earth-orbit satellites dedicated to AI data-centre processing, a number well beyond the 10,000&ndash;100,000 analysts had expected; SpaceX has not yet finalised the satellite design.</div>
   </div>
 
   <div class="item">
-    <div class="item-title"><a href="https://sciencedaily.com/releases/2026/11/261124055852.htm" target="_blank" rel="noopener">Dark-Matter Hunting Space Telescope Finds Unexpected High-Energy Gamma-Ray Source</a></div>
-    <div class="item-source"><span>Sky &amp; Telescope</span> &middot; 24 Nov 2026</div>
-    <div class="item-summary">A telescope mission dedicated to mapping dark matter candidates detected an unexpected, compact gamma-ray source in a region not associated with any known pulsar or active galactic nucleus, prompting researchers to propose follow-up multi-wavelength campaigns before making any dark-matter attribution.</div>
+    <div class="item-title"><a href="https://skyandtelescope.org/astronomy-news/nasa-moves-ahead-with-ultraviolet-space-telescope/" target="_blank" rel="noopener">NASA Advances UVEX UV Space Telescope to Next Development Phase</a></div>
+    <div class="item-source"><span>Sky &amp; Telescope</span> &middot; late Nov 2026</div>
+    <div class="item-summary">NASA approved UVEX (Ultraviolet Explorer) to proceed, a 30-inch UV telescope that will conduct all-sky surveys with better resolution than any previous UV space mission over its nominal two-year life.</div>
   </div>
 
   <div class="item">
-    <div class="item-title"><a href="https://www.nasa.gov/missions/webb/" target="_blank" rel="noopener">Webb Telescope Pinpoints Host Galaxy of Most Distant Fast Radio Burst Yet Detected</a></div>
-    <div class="item-source"><span>NASA Breaking News</span> &middot; Nov 2026</div>
-    <div class="item-summary">Astronomers using the James Webb Space Telescope localised the host galaxy of the most distant fast radio burst (FRB) on record, constraining the baryon density in the intergalactic medium and demonstrating Webb&rsquo;s power as an FRB follow-up instrument for probing cosmic large-scale structure.</div>
+    <div class="item-title"><a href="https://casrai.org/news/esa-intermediate-ministerial-rome-10-billion-human-spaceflight-2026" target="_blank" rel="noopener">ESA Ministers Meet in Rome on 15 December to Vote on &euro;10B Human Spaceflight Programme</a></div>
+    <div class="item-source"><span>ESA News</span> &middot; Dec 2026</div>
+    <div class="item-summary">ESA member-state ministers convene in Rome on 15 December to vote on &euro;280 million in preparatory funding that would commit the agency toward a proposed &euro;10 billion human spaceflight programme, the largest in ESA history.</div>
   </div>
 
-  <div class="item">
-    <div class="item-title"><a href="https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/astra-initiative-presentation-11-december-2026/" target="_blank" rel="noopener">NASA ASTRA Initiative Presents Astrophysics Community Priorities to Director on 11 December</a></div>
-    <div class="item-source"><span>NASA Breaking News</span> &middot; 1 Dec 2026</div>
-    <div class="item-summary">NASA&rsquo;s ASTRA community initiative is scheduled to present its consolidated astrophysics priority recommendations to the NASA astrophysics director on 11 December, shaping the near-term telescope and mission roadmap for the Physics of the Cosmos programme.</div>
-  </div>
 </section>
 
 <section>
   <h2>World News</h2>
 
   <div class="item">
-    <div class="item-title"><a href="https://news.sbs.co.kr/english/article.do?news_id=N1008871888" target="_blank" rel="noopener">Kim Jong Un Arrives in Beijing for State Visit; Xi Meeting Expected</a></div>
-    <div class="item-source"><span>Reuters World</span> &middot; 1 Dec 2026</div>
-    <div class="item-summary">North Korean leader Kim Jong Un crossed into China and is travelling to Beijing for his first confirmed state visit in several years, with an audience with President Xi Jinping expected; the U.S. is monitoring whether the visit will produce any signal regarding a possible North Korea&ndash;U.S. summit.</div>
+    <div class="item-title"><a href="https://x.com/ReutersWorld" target="_blank" rel="noopener">Spain&rsquo;s Conservatives Win Snap Election, Opening Path for Far-Right Coalition</a></div>
+    <div class="item-source"><span>Reuters World</span> &middot; Dec 2026</div>
+    <div class="item-summary">Spain&rsquo;s conservative opposition won a snap general election, potentially allowing them to form a government with far-right party support for the first time since the Franco era, pending coalition negotiations.</div>
   </div>
 
   <div class="item">
-    <div class="item-title"><a href="https://www.taipeitimes.com/News/world/archives/2026/12/01/2003868695" target="_blank" rel="noopener">Spain&rsquo;s PP&ndash;Vox Coalition Secures Parliamentary Majority, Pedro S&aacute;nchez to Leave Office</a></div>
-    <div class="item-source"><span>The Economist</span> &middot; 30 Nov&ndash;1 Dec 2026</div>
-    <div class="item-summary">Spain&rsquo;s centre-right Partido Popular and far-right Vox have secured a combined parliamentary majority following Sunday&rsquo;s general election, ending the minority socialist government of Pedro S&aacute;nchez and setting the stage for a new right-wing coalition government.</div>
+    <div class="item-title"><a href="https://x.com/ReutersWorld" target="_blank" rel="noopener">Former Philippine President Duterte Pleads Not Guilty to Crimes Against Humanity at ICC</a></div>
+    <div class="item-source"><span>Reuters World</span> &middot; Dec 2026</div>
+    <div class="item-summary">Rodrigo Duterte appeared before the International Criminal Court and entered a not-guilty plea to crimes against humanity charges arising from thousands of extrajudicial killings during his administration&rsquo;s drug war.</div>
   </div>
 
   <div class="item">
-    <div class="item-title"><a href="https://www.taipeitimes.com/News/world/archives/2026/12/01/2003868695" target="_blank" rel="noopener">Taiwan Passes Nuclear Energy Referendum, Reversing Phase-Out Policy</a></div>
-    <div class="item-source"><span>Reuters World</span> &middot; 1 Dec 2026</div>
-    <div class="item-summary">Taiwanese voters approved a referendum to restart and extend the operational life of the island&rsquo;s nuclear power plants, reversing a decade-old phase-out policy in a decision driven by energy security concerns and rising electricity costs.</div>
+    <div class="item-title"><a href="https://x.com/ReutersWorld" target="_blank" rel="noopener">UK Subsidiary of Iran&rsquo;s Bank Sepah Enters Administration</a></div>
+    <div class="item-source"><span>Reuters World</span> &middot; Dec 2026</div>
+    <div class="item-summary">The British arm of Bank Sepah, which provides banking services linked to Iran&rsquo;s government, has entered administration, the latest disruption to Iranian financial operations in Western markets.</div>
   </div>
 
-  <div class="item">
-    <div class="item-title"><a href="https://news.sbs.co.kr/english/article.do?news_id=N1008871029" target="_blank" rel="noopener">Trump and Xi Set to Meet at Miami G20 on 14&ndash;15 December Amid Trade Negotiation Build-Up</a></div>
-    <div class="item-source"><span>The Economist</span> &middot; 1 Dec 2026</div>
-    <div class="item-summary">The U.S. and China are preparing for a bilateral meeting between Presidents Trump and Xi at the Miami G20 on 14&ndash;15 December, with both sides building up negotiating leverage as AI chip export controls, Taiwan arms sales, and trade tariffs headline the agenda.</div>
-  </div>
-
-  <div class="item">
-    <div class="item-title"><a href="https://www.thestandard.com.hk/news/article/350073/Morning-Recap-December-1-2026" target="_blank" rel="noopener">6.8-Magnitude Earthquake Strikes Mexico; U.S. Military Strike Kills Six in Caribbean</a></div>
-    <div class="item-source"><span>Reuters World</span> &middot; 1 Dec 2026</div>
-    <div class="item-summary">A 6.8-magnitude earthquake struck Mexico overnight, triggering evacuations in several regions, while separately a U.S. military strike on a suspected drug-smuggling vessel in the Caribbean reportedly killed six people, drawing scrutiny over the rules of engagement.</div>
-  </div>
-</section>
-
-<section>
-  <h2>Rugby</h2>
-
-  <div class="item">
-    <div class="item-title"><a href="https://www.autumn-internationals.co.uk/2026/" target="_blank" rel="noopener">Nations Championship Debrief: France Champions; England Record Win Over All Blacks</a></div>
-    <div class="item-source"><span>World Rugby News</span> &middot; 29&ndash;30 Nov 2026</div>
-    <div class="item-summary">France were crowned inaugural Nations Championship winners after a 40&ndash;34 win over South Africa in the Twickenham Final, while England posted what multiple reports describe as a record victory over New Zealand in the pool stage &mdash; scorelines for the November window are under verification, with conflicting figures in circulation.</div>
-  </div>
-
-  <div class="item">
-    <div class="item-title"><a href="https://stats.unitedrugby.com/" target="_blank" rel="noopener">URC Round 6 Fixtures Confirmed for 4&ndash;5 December: Leinster, Stormers, Ulster in Action</a></div>
-    <div class="item-source"><span>World Rugby News</span> &middot; 1 Dec 2026</div>
-    <div class="item-summary">BKT United Rugby Championship Round 6 is scheduled for 4&ndash;5 December, featuring Ospreys v Leinster on Friday and Saturday cards including Lions v Bulls, Sharks v Stormers, Cardiff v Ulster, Scarlets v Connacht, and Glasgow v Benetton &mdash; the first club action after the November international break.</div>
-  </div>
-
-  <div class="item">
-    <div class="item-title"><a href="https://www.autumn-internationals.co.uk/2026/england-fixtures.html" target="_blank" rel="noopener">Wales End Autumn Window with 40&ndash;10 Nations Championship Win Over Japan</a></div>
-    <div class="item-source"><span>World Rugby News</span> &middot; 29 Nov 2026</div>
-    <div class="item-summary">Wales rounded off their autumn campaign with a comprehensive 40&ndash;10 victory over Japan, scoring six tries and finishing the Nations Championship group phase with their most emphatic performance of the November window.</div>
-  </div>
 </section>
 
 <section>
   <h2>Sailing</h2>
 
   <div class="item">
-    <div class="item-title"><a href="https://livesaildie.com/how-artemis-shocked-sailgp-their-best-races-of-2026" target="_blank" rel="noopener">SailGP Season 6: Artemis Wins $2&nbsp;Million Grand Final in Abu Dhabi</a></div>
-    <div class="item-source"><span>Yachting World</span> &middot; 30 Nov&ndash;1 Dec 2026</div>
-    <div class="item-summary">Artemis SailGP defeated all comers in the Abu Dhabi Grand Final to claim the $2&nbsp;million season prize, completing a stunning Season 6 campaign that multiple observers called the most surprising title run in the series&rsquo; history.</div>
+    <div class="item-title"><a href="https://www.rolexsydneyhobart.com/race/2026/news/pre-race/history-makers-and-glory-chasers-launch-2026-rolex-sydney-hobart/" target="_blank" rel="noopener">2026 Rolex Sydney Hobart Fleet Unveiled: Four Maxis Contend for Line Honours</a></div>
+    <div class="item-source"><span>Sail-World</span> &middot; Nov&ndash;Dec 2026</div>
+    <div class="item-summary">The 81st Rolex Sydney Hobart fleet launch revealed four 100-foot maxis competing for line honours on the 26 December start, including Wild Thing 100 returning after a mechanical retirement in the 80th edition and Palm Beach XI (the former Wild Oats XI).</div>
   </div>
 
   <div class="item">
-    <div class="item-title"><a href="https://afloat.ie/sail/events/sydney-to-hobart/item/73921-sydney-hobart-race-unveils-100-yacht-fleet-for-2026" target="_blank" rel="noopener">81st Rolex Sydney Hobart: 100-Yacht Fleet Confirmed, Defending Champion Ichi Ban Returns</a></div>
-    <div class="item-source"><span>Sail-World</span> &middot; 26 Nov 2026</div>
-    <div class="item-summary">The 81st Rolex Sydney Hobart Yacht Race has confirmed a 100-yacht fleet for the Boxing Day start; defending overall winner Matt Allen returns on the Volvo 70 Ichi Ban alongside Simon Kurts&rsquo; three-time overall champion Love &amp; War, with live coverage on Channel Nine and the race website.</div>
+    <div class="item-title"><a href="https://rolexsydneyhobart.com/race/2026/news/pre-race/early-2026-rolex-sydney-hobart-entries-keen-to-complete-unfinished-business/" target="_blank" rel="noopener">Early Sydney Hobart 2026 Entries Include Crews Chasing Unfinished Business</a></div>
+    <div class="item-source"><span>Sail-World</span> &middot; 2026</div>
+    <div class="item-summary">Wild Thing 100 and Vixen Racing were among the first entrants to secure spots for the 2026 race, with Wild Thing&rsquo;s skipper explicitly citing the need to complete what a runner-block failure ended prematurely in the 80th edition.</div>
   </div>
 
   <div class="item">
-    <div class="item-title"><a href="https://livesaildie.com/" target="_blank" rel="noopener">Dragon World Championship: Christensen and Oldenburg Win Inaugural Asian Edition</a></div>
-    <div class="item-source"><span>Sail-World</span> &middot; 1 Dec 2026</div>
-    <div class="item-summary">Christensen and Oldenburg won the first Dragon World Championship held in Asia, completing a dominant regatta at the host venue and adding to the growing international calendar of classic keelboat racing events making inroads into the Asia-Pacific market.</div>
-  </div>
-</section>
-
-<section>
-  <h2>Science-Based Lifting</h2>
-
-  <div class="item">
-    <div class="item-title"><a href="https://www.sciencedaily.com/releases/2026/06/260611024609.htm" target="_blank" rel="noopener">30-Year Longitudinal Study: 90&ndash;120 Minutes of Weekly Strength Training Linked to 13% Lower All-Cause Mortality (<em>BJSM</em>)</a></div>
-    <div class="item-source"><span>Stronger By Science</span> &middot; Jun&ndash;Aug 2026</div>
-    <div class="item-summary">A prospective cohort study published in the <em>British Journal of Sports Medicine</em> tracking participants for up to 30 years found that performing roughly 90&ndash;120 minutes of resistance training per week was associated with a 13% lower risk of all-cause mortality compared with no training; combining it with aerobic exercise reduced risk by approximately 45%, though the observational design cannot exclude confounding.</div>
+    <div class="item-title"><a href="https://www.sail-world.com/news/301636/December-deadline-for-Sailing-to-stay-in-Olympics" target="_blank" rel="noopener">World Sailing Faces December 2026 Deadline to Secure Olympic Status</a></div>
+    <div class="item-source"><span>Sail-World</span> &middot; 2026</div>
+    <div class="item-summary">The IOC has required World Sailing to submit its case for the sport&rsquo;s continued Olympic inclusion by December 2026, with the governing body needing to demonstrate relevance and popularity to retain its place on the programme.</div>
   </div>
 
-  <div class="item">
-    <div class="item-title"><a href="https://www.eurekalert.org/news-releases/1115827" target="_blank" rel="noopener">Strength Training Outperforms Other Diet Strategies for Fat Loss While Preserving Muscle (Israeli RCT)</a></div>
-    <div class="item-source"><span>Stronger By Science</span> &middot; Feb 2026</div>
-    <div class="item-summary">An Israeli randomised trial found that participants assigned to resistance training lost more fat than those in aerobic or combined diet-only groups and were the only cohort that preserved or increased lean muscle mass during the intervention, reinforcing resistance exercise as a primary tool in body-composition management.</div>
-  </div>
-
-  <div class="item">
-    <div class="item-title"><a href="https://www.sciencedaily.com/releases/2026/05/260501052830.htm" target="_blank" rel="noopener">Edith Cowan University: Slow Eccentric-Phase Contractions Build Strength More Efficiently Than Concentric-Only Training</a></div>
-    <div class="item-source"><span>Stronger By Science</span> &middot; May 2026</div>
-    <div class="item-summary">Researchers at Edith Cowan University found that training protocols emphasising controlled, slow lowering (eccentric) movements produced greater strength gains relative to effort than concentric-dominant protocols, with practical implications for time-constrained lifters and rehabilitation settings.</div>
-  </div>
-</section>
-
-<section>
-  <h2>People Leadership</h2>
-
-  <div class="item">
-    <div class="item-title"><a href="https://sloanreview.mit.edu/topic/leadership" target="_blank" rel="noopener">MIT Sloan: &ldquo;The Trouble With Heroic Leadership&rdquo; &mdash; Sensemaking and Sensegiving, Not Charisma, Distinguish Effective Leaders</a></div>
-    <div class="item-source"><span>MIT Sloan Management Review</span> &middot; Jan 2026</div>
-    <div class="item-summary">Research by Gooty, Post, and Ladge published in MIT Sloan Management Review finds that effective leadership centres on two evidence-based practices &mdash; sensemaking (interpreting events and forming a response) and sensegiving (communicating direction to others) &mdash; rather than the heroic, visionary archetypes that dominate popular management culture.</div>
-  </div>
-
-  <div class="item">
-    <div class="item-title"><a href="https://www.harvardbusiness.org/wp-content/uploads/2026/06/CRE7722_ENT_2026-LDS_Research-Findings.pdf" target="_blank" rel="noopener">Harvard Business Impact 2026 Global Leadership Study: 80% of Senior Leaders Cite Uncertainty Tolerance as Critical Capacity</a></div>
-    <div class="item-source"><span>HBR Leadership</span> &middot; Jun 2026</div>
-    <div class="item-summary">The fourth annual Harvard Business Impact leadership survey (n&nbsp;=&nbsp;1,139 senior leaders, 15+ countries, methodology: structured survey plus interviews) found a record 80% of respondents rating the ability to function under ongoing uncertainty as very or extremely important, up from 71% in 2025, alongside 53% expecting leaders to increase reliance on AI for strategic decisions.</div>
-  </div>
-
-  <div class="item">
-    <div class="item-title"><a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/jls.70025" target="_blank" rel="noopener">Journal of Leadership Studies: Methodological Rigour in Leadership Research Boosts Credibility but May Limit Practical Reach</a></div>
-    <div class="item-source"><span>MIT Sloan Management Review</span> &middot; Jan 2026</div>
-    <div class="item-summary">A commentary in the <em>Journal of Leadership Studies</em> argues that the drive toward methodological rigour &mdash; pre-registration, longitudinal designs, mixed methods &mdash; improves scholarly credibility but can constrain real-world uptake if findings are reported without practitioner translation, calling for dual-output norms in the field.</div>
-  </div>
 </section>
 
 <section>
   <h2>Emotional Intelligence</h2>
 
   <div class="item">
-    <div class="item-title"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12756152/" target="_blank" rel="noopener">EI in Higher Education: Higher EI Scores Predict Better Psychological Adaptability and Interpersonal Communication in University Students (<em>Frontiers in Psychology</em>)</a></div>
-    <div class="item-source"><span>Greater Good Magazine (UC Berkeley)</span> &middot; 2026</div>
-    <div class="item-summary">A study in <em>Frontiers in Psychology</em> examining vocational university students found that higher emotional intelligence scores were associated with significantly better psychological adaptability, interpersonal communication quality, and overall learning experience, adding to the evidence base for embedding EI skills training in tertiary education.</div>
+    <div class="item-title"><a href="https://greatergood.berkeley.edu/article/item/the_midterms_show_that_bridging_differences_is_a_winning_political_strategy" target="_blank" rel="noopener">Bridging Differences Is a Winning Political Strategy, Midterms Data Suggests</a></div>
+    <div class="item-source"><span>Greater Good Magazine (UC Berkeley)</span> &middot; 1 Dec 2026</div>
+    <div class="item-summary">An analysis of recent US midterm results by john a. powell argues that candidates who actively cultivated belonging and cross-partisan connection outperformed those who amplified division, citing Ohio&rsquo;s Amy Acton as a case study.</div>
   </div>
 
   <div class="item">
-    <div class="item-title"><a href="https://socialsciences.uchicago.edu/news/two-studies-show-link-between-emotional-intelligence-and-wisdom" target="_blank" rel="noopener">Two University of Chicago Studies Link Ability EI to Wise Reasoning via Interpersonal and Metacognitive Pathways (<em>Journal of Positive Psychology</em>)</a></div>
-    <div class="item-source"><span>APA Monitor on Psychology</span> &middot; 2025&ndash;2026</div>
-    <div class="item-summary">Two studies from the University of Chicago published in the <em>Journal of Positive Psychology</em> found that higher ability emotional intelligence predicted wiser reasoning through two distinct mediating pathways: improved interpersonal perspective-taking and stronger metacognitive awareness of one&rsquo;s own emotional states.</div>
+    <div class="item-title"><a href="https://www.sciencedirect.com/science/article/pii/S0001691826017336" target="_blank" rel="noopener">Meta-Analysis of 32 Studies Finds EI-Based Interventions Promising But Evidence Still Thin</a></div>
+    <div class="item-source"><span>Acta Psychologica</span> &middot; Oct 2026</div>
+    <div class="item-summary">A systematic review of 32 randomised studies of emotional-intelligence interventions found most targeted stress management, emotion regulation, and emotional awareness, but concluded more rigorous trials are needed before strong causal claims about efficacy can be made.</div>
   </div>
 
-  <div class="item">
-    <div class="item-title"><a href="https://greatergood.berkeley.edu/tag/emotional+intelligence" target="_blank" rel="noopener">Greater Good: Emotional Intelligence Skills Improve Well-Being and Leadership Effectiveness Across Life Domains</a></div>
-    <div class="item-source"><span>Greater Good Magazine (UC Berkeley)</span> &middot; 2026</div>
-    <div class="item-summary">A Greater Good Science Center review of converging evidence argues that trainable EI skills &mdash; recognising, labelling, and regulating emotion &mdash; produce measurable improvements in personal well-being and leadership effectiveness, while cautioning that EI without an ethical foundation can be redirected toward manipulation rather than connection.</div>
-  </div>
 </section>
 
 <section>
   <h2>AI Engineering</h2>
 
   <div class="item">
-    <div class="item-title"><a href="https://simonwillison.net/2026/" target="_blank" rel="noopener">Gemini 4 Carbon and Argon API Prices Double on 1 December 2026</a></div>
+    <div class="item-title"><a href="https://simonwillison.net/2026/Dec/1/ty/" target="_blank" rel="noopener">Astral&rsquo;s ty 1.0 Ships: Default Python Type Checker at OpenAI, 24&times; Faster Than mypy</a></div>
     <div class="item-source"><span>Simon Willison</span> &middot; 1 Dec 2026</div>
-    <div class="item-summary">Google&rsquo;s Gemini 4 Carbon and Argon model tiers have their API prices double effective 1 December 2026, as flagged by Simon Willison; teams with cost-sensitive workloads should re-evaluate routing strategies or batch scheduling before the new pricing takes effect in live production environments.</div>
+    <div class="item-summary">Astral released ty 1.0, a Rust-based Python type checker that is now the default at OpenAI; a migration produced a median 24&times; speedup and 73% reduction in peak memory usage compared to mypy, making large-codebase type-checking substantially more practical.</div>
   </div>
 
-  <div class="item">
-    <div class="item-title"><a href="https://www.anthropic.com/changelog" target="_blank" rel="noopener">Anthropic Retires Claude Sonnet 4.5 from API on 30 November; Sonnet 5.5 Is Recommended Replacement</a></div>
-    <div class="item-source"><span>Simon Willison</span> &middot; 30 Nov 2026</div>
-    <div class="item-summary">Claude Sonnet 4.5 reached end-of-life on the Anthropic API on 30 November 2026; Anthropic recommends migrating to Claude Sonnet 5.5, which offers improved reasoning and coding performance while maintaining cost parity with the retired model for most standard workloads.</div>
-  </div>
-
-  <div class="item">
-    <div class="item-title"><a href="https://simonwillison.net/2026/" target="_blank" rel="noopener">Simon Willison: Code-Driven AI Illustrations Are More Useful Than Images from Dedicated Image Models</a></div>
-    <div class="item-source"><span>Simon Willison</span> &middot; 28 Nov 2026</div>
-    <div class="item-summary">Willison argues that LLM-generated code producing deterministic, editable SVGs or diagrams is superior to dedicated image-model outputs for technical documentation: the artefacts are version-controllable, semantically inspectable, and cheaper to iterate on than raster images generated from prompts.</div>
-  </div>
-
-  <div class="item">
-    <div class="item-title"><a href="https://github.com/simonw/llm" target="_blank" rel="noopener">LLM CLI 0.32: Visible Reasoning Traces, Server-Side Provider Tools, Redesigned SQLite Log Store</a></div>
-    <div class="item-source"><span>Simon Willison</span> &middot; Nov 2026</div>
-    <div class="item-summary">Version 0.32 of Willison&rsquo;s <code>llm</code> command-line tool adds support for surfacing model reasoning traces in the terminal, exposes server-side provider tool APIs, and ships a redesigned content-addressable SQLite logging architecture that makes post-hoc inspection and replay of multi-step runs significantly easier.</div>
-  </div>
-
-  <div class="item">
-    <div class="item-title"><a href="https://github.com/jqueryscript/anthropic-claude-timeline" target="_blank" rel="noopener">Claude Fable 5.2 and Mythos 5.2 Released 9 November 2026 &mdash; Latest Generally Available Anthropic Models</a></div>
-    <div class="item-source"><span>Simon Willison</span> &middot; 9 Nov 2026</div>
-    <div class="item-summary">Anthropic released Claude Fable 5.2 and Claude Mythos 5.2 on 9 November 2026, with Fable 5.2 currently the latest generally available model in the Claude 5 family; Claude Sonnet 4.6 is scheduled for removal from the chat model selector on 8 December 2026.</div>
-  </div>
 </section>
 
 <section>
   <h2>Jobs</h2>
 
   <div class="item">
-    <div class="item-title"><a href="https://freelancermap.com/it-projects/Switzerland-3.html" target="_blank" rel="noopener">Freelancermap: SAP ABAP S/4HANA Developer &mdash; Z&uuml;rich (Freelance)</a></div>
-    <div class="item-source"><span>freelancermap</span> &middot; Dec 2026</div>
-    <div class="item-summary">Freelancermap lists an SAP ABAP S/4HANA developer contract in Z&uuml;rich; the board currently shows 689 Swiss IT freelance projects updated daily, with the majority of roles concentrated in Z&uuml;rich, Bern, and Zug.</div>
+    <div class="item-title"><a href="https://www.freelancermap.com/projects/switzerland" target="_blank" rel="noopener">AI Platform Architect &mdash; Bern, Switzerland</a></div>
+    <div class="item-source"><span>freelancermap</span> &middot; 1 Dec 2026</div>
+    <div class="item-summary">Contract role in Bern; 13-month engagement; on-site; posted 1 December 2026.</div>
   </div>
 
   <div class="item">
-    <div class="item-title"><a href="https://freelancermap.com/it-projects/Switzerland-3.html" target="_blank" rel="noopener">Freelancermap: SCADA Developer &mdash; Z&uuml;rich (Freelance)</a></div>
-    <div class="item-source"><span>freelancermap</span> &middot; Dec 2026</div>
-    <div class="item-summary">An industrial SCADA developer contract is listed in Z&uuml;rich on Freelancermap, targeting candidates with control-system integration experience in manufacturing or utilities environments.</div>
+    <div class="item-title"><a href="https://www.freelancermap.com/projects/switzerland" target="_blank" rel="noopener">Senior Data Scientist &mdash; Z&uuml;rich, Switzerland</a></div>
+    <div class="item-source"><span>freelancermap</span> &middot; 1 Dec 2026</div>
+    <div class="item-summary">Contract data-science role in Z&uuml;rich; posted 1 December 2026.</div>
   </div>
 
   <div class="item">
-    <div class="item-title"><a href="https://englishjobsearch.ch/jobs/developer" target="_blank" rel="noopener">Freelance LLM/AI-Agents Developer &mdash; Python, Azure OpenAI, AutoGen (Switzerland, Remote-Eligible)</a></div>
+    <div class="item-title"><a href="https://www.freelancermap.com/projects/switzerland" target="_blank" rel="noopener">Senior SAP Software Engineer &mdash; Bern, Switzerland</a></div>
+    <div class="item-source"><span>freelancermap</span> &middot; Dec 2026</div>
+    <div class="item-summary">Contract SAP role in Bern; start date January 2027; posted via freelancermap.</div>
+  </div>
+
+  <div class="item">
+    <div class="item-title"><a href="https://swissdevjobs.ch/" target="_blank" rel="noopener">SwissDevJobs.ch &mdash; Current Swiss IT / Software Engineer Listings</a></div>
     <div class="item-source"><span>swissdevjobs.ch</span> &middot; Dec 2026</div>
-    <div class="item-summary">A remote-eligible freelance software developer role focussed on building LLM and agent-based features using Python, Azure OpenAI, and the AutoGen framework is listed on English-language job boards targeting Switzerland; seniority and rate details are on the posting page.</div>
+    <div class="item-summary">SwissDevJobs lists permanent and contract software-engineering roles across Switzerland with salary ranges; check the live board for roles posted this week.</div>
   </div>
+
 </section>
 
-<section class="archive-section">
+<section>
   <h2>Archive</h2>
   <ul class="archive-list">
-    <li><a href="archive/2026-12-01.html">2026-12-01</a><span class="archive-topics">Space, World News, Rugby, Sailing, Lifting, Leadership, EI, AI, Jobs</span></li>
-    <li><a href="archive/2026-11-30.html">2026-11-30</a><span class="archive-topics">Space, World News, Rugby, Sailing, Lifting, Leadership, EI, AI</span></li>
-    <li><a href="archive/2026-11-29.html">2026-11-29</a><span class="archive-topics">Space, World News, Rugby, Sailing</span></li>
-    <li><a href="archive/2026-11-28.html">2026-11-28</a><span class="archive-topics">Space, World News, Rugby, Sailing, Lifting, Leadership, EI, AI</span></li>
-    <li><a href="archive/2026-11-27.html">2026-11-27</a><span class="archive-topics">Space, World News, Rugby, Sailing, Lifting, Leadership, EI, AI</span></li>
-    <li><a href="archive/2026-11-26.html">2026-11-26</a></li>
-    <li><a href="archive/2026-11-25.html">2026-11-25</a></li>
-    <li><a href="archive/2026-11-24.html">2026-11-24</a></li>
-    <li><a href="archive/2026-10-31.html">2026-10-31</a></li>
-    <li><a href="archive/2026-10-30.html">2026-10-30</a></li>
-    <li><a href="archive/2026-10-29.html">2026-10-29</a></li>
-    <li><a href="archive/2026-10-28.html">2026-10-28</a></li>
-    <li><a href="archive/2026-10-27.html">2026-10-27</a></li>
-    <li><a href="archive/2026-10-26.html">2026-10-26</a></li>
-    <li><a href="archive/2026-10-25.html">2026-10-25</a></li>
-    <li><a href="archive/2026-10-24.html">2026-10-24</a></li>
-    <li><a href="archive/2026-10-23.html">2026-10-23</a></li>
-    <li><a href="archive/2026-10-22.html">2026-10-22</a></li>
-    <li><a href="archive/2026-10-21.html">2026-10-21</a></li>
-    <li><a href="archive/2026-10-20.html">2026-10-20</a></li>
-    <li><a href="archive/2026-10-19.html">2026-10-19</a></li>
-    <li><a href="archive/2026-10-18.html">2026-10-18</a></li>
-    <li><a href="archive/2026-10-17.html">2026-10-17</a></li>
-    <li><a href="archive/2026-10-16.html">2026-10-16</a></li>
-    <li><a href="archive/2026-10-15.html">2026-10-15</a></li>
-    <li><a href="archive/2026-10-14.html">2026-10-14</a></li>
-    <li><a href="archive/2026-10-13.html">2026-10-13</a></li>
-    <li><a href="archive/2026-10-12.html">2026-10-12</a></li>
-    <li><a href="archive/2026-10-11.html">2026-10-11</a></li>
-    <li><a href="archive/2026-10-10.html">2026-10-10</a></li>
-    <li><a href="archive/2026-10-09.html">2026-10-09</a></li>
-    <li><a href="archive/2026-10-08.html">2026-10-08</a></li>
-    <li><a href="archive/2026-10-07.html">2026-10-07</a></li>
-    <li><a href="archive/2026-10-06.html">2026-10-06</a></li>
-    <li><a href="archive/2026-10-05.html">2026-10-05</a></li>
-    <li><a href="archive/2026-10-04.html">2026-10-04</a></li>
-    <li><a href="archive/2026-10-03.html">2026-10-03</a></li>
-    <li><a href="archive/2026-10-02.html">2026-10-02</a></li>
+    <li>
+      <a href="archive/2026-12-02.html">2 December 2026</a>
+      <div class="archive-topics">Astronomy &amp; Space &middot; World News &middot; Sailing &middot; Emotional Intelligence &middot; AI Engineering &middot; Jobs</div>
+    </li>
+    <li>
+      <a href="archive/2026-12-01.html">1 December 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-30.html">30 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-29.html">29 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-28.html">28 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-27.html">27 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-26.html">26 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-25.html">25 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-24.html">24 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-23.html">23 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-22.html">22 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-21.html">21 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-20.html">20 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-19.html">19 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-18.html">18 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-17.html">17 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-16.html">16 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-15.html">15 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-14.html">14 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-13.html">13 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-12.html">12 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-11.html">11 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-10.html">10 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-09.html">9 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-08.html">8 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-07.html">7 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-06.html">6 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-05.html">5 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-04.html">4 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-03.html">3 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-02.html">2 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-11-01.html">1 November 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-31.html">31 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-30.html">30 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-29.html">29 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-28.html">28 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-27.html">27 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-26.html">26 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-25.html">25 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-24.html">24 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-23.html">23 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-22.html">22 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-21.html">21 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-20.html">20 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-19.html">19 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-18.html">18 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-17.html">17 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-16.html">16 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-15.html">15 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-14.html">14 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-13.html">13 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-12.html">12 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-11.html">11 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-10.html">10 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-09.html">9 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-08.html">8 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-07.html">7 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-06.html">6 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-05.html">5 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-04.html">4 October 2026</a>
+    </li>
+    <li>
+      <a href="archive/2026-10-03.html">3 October 2026</a>
+    </li>
   </ul>
 </section>
 
 <footer>
-  <p>Generated on 1 December 2026 &middot; Europe/Zurich &middot; Sources fetched automatically via web search.</p>
+  Generated 2026-12-02 by daily-digest bot &middot; Europe/Zurich
 </footer>
 </div>
 </body>
