@@ -1,481 +1,247 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daily Digest</title>
 <style>
   :root {
     --bg: #f9f8f6;
     --surface: #ffffff;
-    --border: #e2e0da;
-    --text: #1a1917;
+    --border: #e2e0db;
+    --text: #1a1a18;
     --muted: #6b6860;
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
-    --tag-bg: #eff6ff;
-    --tag-text: #1e40af;
-    --section-head: #0f172a;
-    --divider: #e5e3dc;
+    --accent: #2a5f8f;
+    --accent-hover: #1d4570;
+    --tag-bg: #eef3f8;
+    --section-head: #2a2a28;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0f0f0e;
-      --surface: #1a1917;
-      --border: #2d2c28;
-      --text: #e8e6e0;
+      --bg: #161513;
+      --surface: #1e1d1b;
+      --border: #2e2d2a;
+      --text: #e8e6e1;
       --muted: #9a9890;
-      --accent: #60a5fa;
-      --accent-hover: #93c5fd;
-      --tag-bg: #1e3a5f;
-      --tag-text: #93c5fd;
-      --section-head: #f1f0ec;
-      --divider: #2d2c28;
+      --accent: #6aaddf;
+      --accent-hover: #89c0e8;
+      --tag-bg: #1e2d3a;
+      --section-head: #e8e6e1;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0f0f0e;
-    --surface: #1a1917;
-    --border: #2d2c28;
-    --text: #e8e6e0;
+    --bg: #161513;
+    --surface: #1e1d1b;
+    --border: #2e2d2a;
+    --text: #e8e6e1;
     --muted: #9a9890;
-    --accent: #60a5fa;
-    --accent-hover: #93c5fd;
-    --tag-bg: #1e3a5f;
-    --tag-text: #93c5fd;
-    --section-head: #f1f0ec;
-    --divider: #2d2c28;
+    --accent: #6aaddf;
+    --accent-hover: #89c0e8;
+    --tag-bg: #1e2d3a;
+    --section-head: #e8e6e1;
   }
-  *, *::before, *::after { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    margin: 0;
-    padding: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 16px;
     line-height: 1.6;
+    padding: 0 16px;
   }
-  .wrapper {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 0 16px 48px;
-  }
-  header {
-    padding: 32px 0 24px;
-    border-bottom: 2px solid var(--border);
-    margin-bottom: 32px;
-  }
-  header h1 {
-    margin: 0 0 4px;
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--section-head);
-    letter-spacing: -0.02em;
-  }
-  header .subtitle {
-    font-size: 0.875rem;
-    color: var(--muted);
-  }
-  section {
-    margin-bottom: 40px;
-  }
+  .wrapper { max-width: 760px; margin: 0 auto; padding: 32px 0 64px; }
+  header { margin-bottom: 40px; padding-bottom: 20px; border-bottom: 2px solid var(--border); }
+  header h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; }
+  header .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  section { margin-bottom: 40px; }
   section h2 {
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
-    margin: 0 0 16px;
+    margin-bottom: 16px;
     padding-bottom: 8px;
-    border-bottom: 1px solid var(--divider);
+    border-bottom: 1px solid var(--border);
   }
-  .item {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--divider);
-  }
-  .item:last-child { border-bottom: none; }
-  .item h3 {
-    margin: 0 0 4px;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-  .item h3 a {
-    color: var(--text);
-    text-decoration: none;
-  }
-  .item h3 a:hover { color: var(--accent); text-decoration: underline; }
-  .item .meta {
-    font-size: 0.75rem;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-  .item .source-tag {
-    display: inline-block;
-    background: var(--tag-bg);
-    color: var(--tag-text);
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 1px 7px;
-    border-radius: 3px;
-    letter-spacing: 0.03em;
-    margin-right: 6px;
-  }
-  .item p {
-    margin: 4px 0 0;
-    font-size: 0.9rem;
-    color: var(--muted);
-    line-height: 1.55;
-  }
-  .archive-section {
-    margin-top: 48px;
-    padding-top: 24px;
-    border-top: 2px solid var(--border);
-  }
-  .archive-section h2 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--section-head);
-    margin: 0 0 16px;
-    letter-spacing: -0.01em;
-    text-transform: none;
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-  .archive-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 6px 20px;
-  }
-  .archive-list li a {
-    color: var(--accent);
-    text-decoration: none;
-    font-size: 0.9rem;
-  }
-  .archive-list li a:hover { text-decoration: underline; color: var(--accent-hover); }
+  .item { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .item-title { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+  .item-title a { color: var(--text); text-decoration: none; }
+  .item-title a:hover { color: var(--accent); }
+  .item-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+  .item-summary { font-size: 0.9rem; color: var(--text); line-height: 1.55; }
+  .archive-list { list-style: none; }
+  .archive-list li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+  .archive-list li:last-child { border-bottom: none; }
+  .archive-list a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .archive-list a:hover { color: var(--accent-hover); text-decoration: underline; }
+  .archive-list .archive-topics { color: var(--muted); font-size: 0.82rem; margin-left: 8px; }
   footer {
     margin-top: 48px;
     padding-top: 20px;
-    border-top: 1px solid var(--divider);
+    border-top: 1px solid var(--border);
     font-size: 0.8rem;
     color: var(--muted);
     text-align: center;
+  }
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.3rem; }
   }
 </style>
 </head>
 <body>
 <div class="wrapper">
-  <header>
-    <h1>Daily Digest</h1>
-    <div class="subtitle">11 December 2026 &nbsp;·&nbsp; Latest edition</div>
-  </header>
 
-  <!-- ASTRONOMY & SPACE -->
-  <section>
-    <h2>Astronomy &amp; Space</h2>
+<header>
+  <h1>Daily Digest</h1>
+  <div class="subtitle">Updated daily at 07:00 CET &nbsp;·&nbsp; Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</div>
+</header>
 
-    <div class="item">
-      <h3><a href="https://www.nasa.gov/news/recently-published/">Europa Clipper Captures Spectacular Infrared Views of Earth During Jupiter-Bound Flyby</a></h3>
-      <div class="meta"><span class="source-tag">NASA</span> 10 December 2026</div>
-      <p>During its gravity-assist flyby of Earth en route to Jupiter's moon Europa, NASA's Europa Clipper acquired detailed infrared and crescent-angle imagery of our planet, confirming instrument health before the interplanetary cruise phase.</p>
-    </div>
+<!-- ═══════════════════════ TODAY ═══════════════════════ -->
+<section id="today">
+  <h2>Today — Saturday, 12 December 2026</h2>
 
-    <div class="item">
-      <h3><a href="https://www.nasa.gov/news/recently-published/">Nancy Grace Roman Space Telescope Releases First Seven Images, Reaches L2</a></h3>
-      <div class="meta"><span class="source-tag">NASA</span> 8–10 December 2026</div>
-      <p>NASA unveiled the first seven science images from the Nancy Grace Roman Space Telescope on Monday, and the observatory reached its operational station roughly one million miles from Earth the following morning, marking the start of its science mission.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://www.esa.int/news-media/news">BepiColombo Mercury Planetary Orbiter Separates from JAXA's Mio</a></h3>
-      <div class="meta"><span class="source-tag">ESA</span> 9 December 2026</div>
-      <p>ESA's Mercury Planetary Orbiter and JAXA's Mio separated on the night of 9 December, a key milestone as the dual-spacecraft BepiColombo mission reconfigures ahead of its final Mercury orbit-insertion burn.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://www.esa.int/news-media/news">ESA's Hera Performs First Autonomous Deep-Space Thruster Firing</a></h3>
-      <div class="meta"><span class="source-tag">ESA</span> December 2026</div>
-      <p>In a first for any European deep-space mission, ESA's Hera spacecraft fired its thrusters to alter its trajectory without real-time ground supervision, demonstrating autonomous navigation capabilities essential for future planetary-defence operations.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/">AI Partly Solves the Yang-Mills Millennium Problem in Quantum Field Theory</a></h3>
-      <div class="meta"><span class="source-tag">Quanta Magazine</span> 9 December 2026</div>
-      <p>AI systems have achieved a partial solution to the Yang-Mills Millennium Problem, extending a broader 2026 trend in which machine-learning models have been aimed at longstanding mathematical challenges in theoretical physics and have produced a stream of verified breakthroughs.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://www.nasa.gov/news/recently-published/">Astronomers Discover First Known "Disappearing Planet" — Orbit Tilted by Unseen Companion</a></h3>
-      <div class="meta"><span class="source-tag">NASA / Sky &amp; Telescope</span> December 2026</div>
-      <p>A hot giant exoplanet has been identified whose orbit is being dynamically tilted — and eventually disrupted — by the gravitational influence of an as-yet-undetected companion body, the first confirmed case of an actively disappearing planetary orbit.</p>
-    </div>
-  </section>
-
-  <!-- WORLD NEWS -->
-  <section>
-    <h2>World News</h2>
-
-    <div class="item">
-      <h3><a href="https://www.euronews.com/2026/12/08/rockets-moon-mars-europe-sets-out-its-space-exploration-priorities">ESA Ministerial: Europe Seeks €260 Million Pivot Toward Independent Human Spaceflight</a></h3>
-      <div class="meta"><span class="source-tag">Euronews / Orbital Wire</span> 8–11 December 2026</div>
-      <p>Ahead of the ESA ministerial meeting in Rome on 15 December, member-state ministers are being asked to redirect €260 million toward an indigenous crewed spacecraft, lunar robotics and a service module, with a stated goal of launching European astronauts from European soil by 2036.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://www.economist.com/latest">The Economist: Is Bitcoin Dead? New Code-Breaking Risks Put Crypto Under Scrutiny</a></h3>
-      <div class="meta"><span class="source-tag">The Economist</span> 9 December 2026</div>
-      <p>The Economist's inside column questions whether emerging cryptographic-attack methods could undermine Bitcoin's long-term security guarantees, revisiting a debate that prior obituaries have failed to resolve and that takes on new urgency as quantum computing timelines shorten.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://www.economist.com/latest">The Economist Dec 5 Issue: China's Industrial Dominance, AI Risks, European Startups</a></h3>
-      <div class="meta"><span class="source-tag">The Economist</span> 5 December 2026</div>
-      <p>The latest Economist cover asks what happens when one country makes nearly everything, examining the breadth of China's manufacturing power alongside features on AI governance risks, the emerging European startup ecosystem, Spain's housing shortage and Israeli political dynamics.</p>
-    </div>
-  </section>
-
-  <!-- RUGBY -->
-  <section>
-    <h2>Rugby (High-Level)</h2>
-
-    <div class="item">
-      <h3><a href="https://all.rugby/tournament/champions-cup/fixtures-results">Investec Champions Cup Round 2 Opens: Glasgow Host Pau in Key Pool 1 Clash</a></h3>
-      <div class="meta"><span class="source-tag">EPCR / FloRugby</span> 11–13 December 2026</div>
-      <p>Round 2 of the 2026-27 Investec Champions Cup gets underway today, with Pool 1 leaders Glasgow Warriors hosting Stade Palois Pau at Scotstoun in the standout Friday fixture; both clubs enter on five points, making this effectively a first-place decider in the pool.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://bcrugbynews.com/investec-champions-cup-december-2026/">Round 1 Review: Vodacom Bulls Demolish Stade Français, Montpellier Beat Bath Away</a></h3>
-      <div class="meta"><span class="source-tag">BC Rugby News</span> December 2026</div>
-      <p>The Vodacom Bulls posted an eight-try bonus-point win over Stade Français Paris in Round 1, while Montpellier Hérault recorded an impressive away victory over Bath Rugby to establish early Pool 4 dominance ahead of their direct contest in Round 2.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://rugbyplus.substack.com/p/the-english-patient">URC Teams Outpace Premiership in Champions Cup Opening Rounds: 28pts vs a Poor Return</a></h3>
-      <div class="meta"><span class="source-tag">RugbyPlus</span> December 2026</div>
-      <p>Analysis of the opening Champions Cup pool rounds shows URC sides collected 28 match points (W6, L2) while Premiership clubs had a significantly weaker start, underscoring the continuing competitiveness gap between the two leagues at European level.</p>
-    </div>
-  </section>
-
-  <!-- SAILING -->
-  <section>
-    <h2>Sailing</h2>
-
-    <div class="item">
-      <h3><a href="https://www.livesaildie.com/watch-live-2026-solas-big-boat-challenge-on-sydney-harbour">2026 Australian Maxi Championship Decided at SOLAS Big Boat Challenge, Sydney</a></h3>
-      <div class="meta"><span class="source-tag">Live Sail Die</span> 8 December 2026</div>
-      <p>With Monday's racing cancelled due to gale warnings, the 2026 Australian Maxi Championship title was decided in Tuesday's SOLAS Big Boat Challenge on Sydney Harbour, delivering a dramatic one-day championship finale for the maxi fleet.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://www.livesaildie.com/how-artemis-shocked-sailgp-their-best-races-of-2026">Los Gallos Rise from Underdogs to SailGP Grand Final Runners-Up</a></h3>
-      <div class="meta"><span class="source-tag">Live Sail Die / SailGP</span> December 2026</div>
-      <p>Los Gallos completed an unexpected run to reach the SailGP Grand Final as runners-up in 2026, with Artemis's internal flight-controller and systems issues in Pensacola reported as a factor in the final standings.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://www.livesaildie.com/melges-24s-trim-sails-not-trees-at-inaugural-space-coast-cup">Melges 24 Space Coast Cup (11–13 Dec): 19 Teams Contest NASS Finale in Florida</a></h3>
-      <div class="meta"><span class="source-tag">Live Sail Die</span> 11–13 December 2026</div>
-      <p>Nineteen Melges 24 teams are racing the inaugural Space Coast Cup off Port Canaveral this week, serving as the final points event of the 2026 North American Sailing Series.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://www.sailingscuttlebutt.com/">38th America's Cup: France Awards La Roche-Posay Racing Team National Status</a></h3>
-      <div class="meta"><span class="source-tag">Scuttlebutt Sailing News</span> December 2026</div>
-      <p>The French Sailing Federation has conferred national team status on La Roche-Posay Racing Team ahead of the 38th America's Cup in Naples, giving the challenger formal governmental recognition and strengthening the team's bid for support and resources.</p>
-    </div>
-  </section>
-
-  <!-- SCIENCE-BASED LIFTING -->
-  <section>
-    <h2>Science-Based Lifting</h2>
-
-    <div class="item">
-      <h3><a href="https://mennohenselmans.com/3-epic-new-studies-to-build-more-muscle-2026/">Higher Training Volume Outperforms Low Volume for Strength in 8-Week Controlled Study</a></h3>
-      <div class="meta"><span class="source-tag">Menno Henselmans</span> 2026</div>
-      <p>An 8-week controlled study found that higher training volume produced significantly larger strength gains compared to lower volume, though pectoral hypertrophy showed no statistically significant difference between groups, suggesting volume's benefit is more pronounced for strength than pure muscle mass in short interventions.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://mennohenselmans.com/5-fitness-myths-science-officially-debunked-in-2026/">5 Fitness Myths Science Officially Debunked in 2026</a></h3>
-      <div class="meta"><span class="source-tag">Menno Henselmans</span> 2026</div>
-      <p>A research roundup from Menno Henselmans identifies five training and nutrition beliefs formally overturned by 2026 meta-analyses and randomised controlled trials, including findings on women's relative strength-gain potential matching men's when adjusted for body size.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://www.strongerbyscience.com/isometric-training/">Hold Still: What Does the Evidence Actually Say About Isometric Training for Strength and Hypertrophy?</a></h3>
-      <div class="meta"><span class="source-tag">Stronger By Science</span> 2026</div>
-      <p>A comprehensive Stronger by Science review finds comparable strength outcomes for isometric versus dynamic resistance training, while evidence on hypertrophy remains mixed — suggesting isometric work is a viable adjunct but not a superior replacement for dynamic loading.</p>
-    </div>
-  </section>
-
-  <!-- PEOPLE LEADERSHIP -->
-  <section>
-    <h2>People Leadership</h2>
-
-    <div class="item">
-      <h3><a href="https://hbr.org/2026/10/research-when-being-authentic-undermines-your-leadership">Research: When Being Authentic Undermines Your Leadership</a></h3>
-      <div class="meta"><span class="source-tag">Harvard Business Review</span> October 2026</div>
-      <p>Across 10 experiments with over 2,000 participants, Goyal, Savani, Engesser and Job find that leaders gain perceived authenticity and stakeholder support when they voluntarily disclose costly or unconventional choices — but disclosures of setbacks earn only sympathy, while exploitative disclosures damage trust.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://hbr.org/2026/10/research-sleep-deprivation-is-a-leadership-problem">Research: Sleep Deprivation Is a Leadership Problem</a></h3>
-      <div class="meta"><span class="source-tag">Harvard Business Review</span> October 2026</div>
-      <p>A survey of 1,009 US workers combined with Army research on "sleep leadership" finds that leader behaviour can materially improve employees' sleep quality; notably, 36% of leaders reporting chronic short sleep nevertheless believe it does not affect their own leadership performance.</p>
-    </div>
-  </section>
-
-  <!-- EMOTIONAL INTELLIGENCE -->
-  <section>
-    <h2>Emotional Intelligence</h2>
-
-    <div class="item">
-      <h3><a href="https://psycnet.apa.org/doiLanding?doi=10.1037%2Femo0001733">Meta-Analysis of 1,279 Studies Finds Women Score Higher on Emotional Intelligence Overall</a></h3>
-      <div class="meta"><span class="source-tag">APA / Emotion journal</span> 2026</div>
-      <p>Hausfeld and colleagues pooled approximately 1,279 studies and found a consistent pattern of women scoring higher than men on overall emotional intelligence measures, adding statistical rigour to a debated claim and providing the most comprehensive estimate of this gender difference to date.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://psycnet.apa.org/fulltext/2026-68147-002.pdf">Emotion Regulation Moderates the Link Between Ability EI and Physiological Stress Reactivity</a></h3>
-      <div class="meta"><span class="source-tag">APA PsycNet</span> 2026</div>
-      <p>A controlled study examining ability-based emotional intelligence found that individual differences in emotion regulation statistically moderate the relationship between EI scores and physiological stress responses, suggesting EI's stress-buffering effect operates through identifiable regulatory mechanisms.</p>
-    </div>
-  </section>
-
-  <!-- AI ENGINEERING -->
-  <section>
-    <h2>AI Engineering</h2>
-
-    <div class="item">
-      <h3><a href="https://www.anthropic.com/news">Anthropic Launches Async Tools for Claude: GA in Messages API, Beta in Managed Agents</a></h3>
-      <div class="meta"><span class="source-tag">Anthropic</span> 9–10 December 2026</div>
-      <p>Anthropic has made async tools generally available in the Claude Messages API and placed them in public beta for Claude Managed Agents, enabling Claude to continue processing other tasks while awaiting responses from long-running external tool calls — a key primitive for multi-step agentic workflows on Claude Opus 4.8 and newer models.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://simonwillison.net/2026/Dec/9/">Simon Willison: datasette-llama-server Released; LLM 0.32 Ships Two Major Features</a></h3>
-      <div class="meta"><span class="source-tag">Simon Willison's Weblog</span> 9 December 2026</div>
-      <p>Willison's 9 December post covers the release of datasette-llama-server, a plugin exposing a llama.cpp-compatible local inference endpoint from within Datasette, alongside a recap of the two headline features shipped in LLM 0.32 that have seen significant adoption.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://explainx.ai/blog/matt-pocock-agent-skills-real-engineers">Matt Pocock Releases Agent Skills v1.0: Progressive Disclosure Cuts Token Costs</a></h3>
-      <div class="meta"><span class="source-tag">Total TypeScript / ExplainX</span> December 2026</div>
-      <p>Pocock shipped v1.0 of his agent skills repository, designed around a progressive disclosure architecture that surfaces only the instructions an agent needs at each step, materially reducing token consumption and improving reliability in multi-step TypeScript-heavy agentic pipelines.</p>
-    </div>
-  </section>
-
-  <!-- JOBS -->
-  <section>
-    <h2>Jobs</h2>
-
-    <div class="item">
-      <h3><a href="https://www.freelancermap.com/projects/switzerland">Senior Java Full-Stack Developer (TypeScript / React) — Zurich (Freelance)</a></h3>
-      <div class="meta"><span class="source-tag">freelancermap</span> ~4–5 December 2026</div>
-      <p>Freelance contract for a senior full-stack Java developer with TypeScript and React experience, based in Zurich; posted on freelancermap around early December 2026.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://swissdevjobs.ch/">Senior Java Developer (m/w/d) — Bern, 115 000–145 000 CHF/yr</a></h3>
-      <div class="meta"><span class="source-tag">SwissDevJobs / Ekkiden</span> December 2026</div>
-      <p>Permanent senior Java developer role at Ekkiden in Bern, with a disclosed salary band of 115 000–145 000 CHF per year, listed on SwissDevJobs.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://swissdevjobs.ch/jobs/all/Zurich">Senior C# Software Engineer — Zurich, 100 000–120 000 CHF/yr (Cudos AG)</a></h3>
-      <div class="meta"><span class="source-tag">SwissDevJobs / Cudos AG</span> December 2026</div>
-      <p>Cudos AG is hiring a senior C# software engineer in Zurich (Fahrweid) with a salary range of 100 000–120 000 CHF per year, listed on SwissDevJobs.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://swissdevjobs.ch/jobs/all/remote">Mobile Services DevOps Engineer — Bern + Remote, 95 000–125 000 CHF/yr (Swisscom)</a></h3>
-      <div class="meta"><span class="source-tag">SwissDevJobs / Swisscom AG</span> December 2026</div>
-      <p>Swisscom AG is seeking a DevOps engineer for its mobile services platform, based in Bern with remote flexibility, at 95 000–125 000 CHF per year, listed on SwissDevJobs.</p>
-    </div>
-
-    <div class="item">
-      <h3><a href="https://www.freelancermap.com/projects/switzerland">Front Arena Developer — Geneva (Freelance)</a></h3>
-      <div class="meta"><span class="source-tag">freelancermap</span> ~4–5 December 2026</div>
-      <p>Freelance Front Arena developer contract in Geneva, posted on freelancermap around early December 2026, targeting financial-sector trading-platform expertise.</p>
-    </div>
-  </section>
-
-  <!-- ARCHIVE -->
-  <div class="archive-section">
-    <h2>Archive</h2>
-    <ul class="archive-list">
-      <li><a href="./archive/2026-12-11.html">2026-12-11</a></li>
-      <li><a href="./archive/2026-12-10.html">2026-12-10</a></li>
-      <li><a href="./archive/2026-12-09.html">2026-12-09</a></li>
-      <li><a href="./archive/2026-12-08.html">2026-12-08</a></li>
-      <li><a href="./archive/2026-12-07.html">2026-12-07</a></li>
-      <li><a href="./archive/2026-12-06.html">2026-12-06</a></li>
-      <li><a href="./archive/2026-12-05.html">2026-12-05</a></li>
-      <li><a href="./archive/2026-12-04.html">2026-12-04</a></li>
-      <li><a href="./archive/2026-12-03.html">2026-12-03</a></li>
-      <li><a href="./archive/2026-12-02.html">2026-12-02</a></li>
-      <li><a href="./archive/2026-12-01.html">2026-12-01</a></li>
-      <li><a href="./archive/2026-11-30.html">2026-11-30</a></li>
-      <li><a href="./archive/2026-11-29.html">2026-11-29</a></li>
-      <li><a href="./archive/2026-11-28.html">2026-11-28</a></li>
-      <li><a href="./archive/2026-11-27.html">2026-11-27</a></li>
-      <li><a href="./archive/2026-11-26.html">2026-11-26</a></li>
-      <li><a href="./archive/2026-11-25.html">2026-11-25</a></li>
-      <li><a href="./archive/2026-11-24.html">2026-11-24</a></li>
-      <li><a href="./archive/2026-11-23.html">2026-11-23</a></li>
-      <li><a href="./archive/2026-11-22.html">2026-11-22</a></li>
-      <li><a href="./archive/2026-11-21.html">2026-11-21</a></li>
-      <li><a href="./archive/2026-11-20.html">2026-11-20</a></li>
-      <li><a href="./archive/2026-11-19.html">2026-11-19</a></li>
-      <li><a href="./archive/2026-11-18.html">2026-11-18</a></li>
-      <li><a href="./archive/2026-11-17.html">2026-11-17</a></li>
-      <li><a href="./archive/2026-11-16.html">2026-11-16</a></li>
-      <li><a href="./archive/2026-11-15.html">2026-11-15</a></li>
-      <li><a href="./archive/2026-11-14.html">2026-11-14</a></li>
-      <li><a href="./archive/2026-11-13.html">2026-11-13</a></li>
-      <li><a href="./archive/2026-11-12.html">2026-11-12</a></li>
-      <li><a href="./archive/2026-11-11.html">2026-11-11</a></li>
-      <li><a href="./archive/2026-11-10.html">2026-11-10</a></li>
-      <li><a href="./archive/2026-11-09.html">2026-11-09</a></li>
-      <li><a href="./archive/2026-11-08.html">2026-11-08</a></li>
-      <li><a href="./archive/2026-11-07.html">2026-11-07</a></li>
-      <li><a href="./archive/2026-11-06.html">2026-11-06</a></li>
-      <li><a href="./archive/2026-11-05.html">2026-11-05</a></li>
-      <li><a href="./archive/2026-11-04.html">2026-11-04</a></li>
-      <li><a href="./archive/2026-11-03.html">2026-11-03</a></li>
-      <li><a href="./archive/2026-11-02.html">2026-11-02</a></li>
-      <li><a href="./archive/2026-11-01.html">2026-11-01</a></li>
-      <li><a href="./archive/2026-10-31.html">2026-10-31</a></li>
-      <li><a href="./archive/2026-10-30.html">2026-10-30</a></li>
-      <li><a href="./archive/2026-10-29.html">2026-10-29</a></li>
-      <li><a href="./archive/2026-10-28.html">2026-10-28</a></li>
-      <li><a href="./archive/2026-10-27.html">2026-10-27</a></li>
-      <li><a href="./archive/2026-10-26.html">2026-10-26</a></li>
-      <li><a href="./archive/2026-10-25.html">2026-10-25</a></li>
-      <li><a href="./archive/2026-10-24.html">2026-10-24</a></li>
-      <li><a href="./archive/2026-10-23.html">2026-10-23</a></li>
-      <li><a href="./archive/2026-10-22.html">2026-10-22</a></li>
-      <li><a href="./archive/2026-10-21.html">2026-10-21</a></li>
-      <li><a href="./archive/2026-10-20.html">2026-10-20</a></li>
-      <li><a href="./archive/2026-10-19.html">2026-10-19</a></li>
-      <li><a href="./archive/2026-10-18.html">2026-10-18</a></li>
-      <li><a href="./archive/2026-10-17.html">2026-10-17</a></li>
-      <li><a href="./archive/2026-10-16.html">2026-10-16</a></li>
-      <li><a href="./archive/2026-10-15.html">2026-10-15</a></li>
-      <li><a href="./archive/2026-10-14.html">2026-10-14</a></li>
-      <li><a href="./archive/2026-10-13.html">2026-10-13</a></li>
-      <li><a href="./archive/2026-10-12.html">2026-10-12</a></li>
-    </ul>
+  <!-- Astronomy & Space -->
+  <div class="item">
+    <div class="item-title"><a href="archive/2026-12-12.html#astronomy-space">Astronomy &amp; Space</a></div>
+    <div class="item-meta">NASA · ESA · JWST</div>
+    <div class="item-summary">Roman Space Telescope releases 1-billion-pixel Carina Nebula images · ESA Gaia drops largest-ever Milky Way star survey · BepiColombo orbiters separate at Mercury · Hera fires thrusters autonomously · Interstellar comet 3I/ATLAS nucleus sized at ~2.2 km</div>
   </div>
 
-  <footer>
-    Generated 11 December 2026, 07:30 CET
-  </footer>
+  <!-- World News -->
+  <div class="item">
+    <div class="item-title"><a href="archive/2026-12-12.html#world-news">World News</a></div>
+    <div class="item-meta">Reuters · 11 December 2026</div>
+    <div class="item-summary">Eisenkot sworn in as Israel's PM after 58–50 Knesset vote · Car bomb kills Ukrainian brigadier general in Kyiv · US charges Chinese CEO with smuggling Nvidia AI chips · US CPI −0.1% in November · Japan approves ¥66.3 trillion five-year defence plan</div>
+  </div>
+
+  <!-- Rugby -->
+  <div class="item">
+    <div class="item-title"><a href="archive/2026-12-12.html#rugby">Rugby — High-Level Only</a></div>
+    <div class="item-meta">Champions Cup · URC · Premiership</div>
+    <div class="item-summary">Glasgow Warriors 43–12 Pau (Champions Cup R2) · Leinster 45–7 Ospreys · Lions 39–30 Bulls · Sharks 38–24 Stormers · Leicester 32–28 Harlequins · Saracens 31–28 Northampton</div>
+  </div>
+
+  <!-- Sailing -->
+  <div class="item">
+    <div class="item-title"><a href="archive/2026-12-12.html#sailing">Sailing</a></div>
+    <div class="item-meta">Golden Globe Race · Sydney Hobart · IMOCA</div>
+    <div class="item-summary">Golden Globe Race fleet suffers southern Indian Ocean knockdowns, 8 sailors remain · 2026 Rolex Sydney Hobart fleet of 100 ready for Boxing Day · K-Challenge takes over Charal IMOCA for 2028 Vendée Globe</div>
+  </div>
+
+  <!-- Science-Based Lifting -->
+  <div class="item">
+    <div class="item-title"><a href="archive/2026-12-12.html#science-lifting">Science-Based Lifting</a></div>
+    <div class="item-meta">Stronger by Science · Menno Henselmans</div>
+    <div class="item-summary">Isotonic beats isometric for 1RM gains (33% vs 23%) · 30-set volume group outperforms on strength but not hypertrophy over 8 weeks · Muscle swelling resolves within 24 h regardless of training volume</div>
+  </div>
+
+  <!-- People Leadership -->
+  <div class="item">
+    <div class="item-title"><a href="archive/2026-12-12.html#people-leadership">People Leadership</a></div>
+    <div class="item-meta">MIT Sloan Management Review</div>
+    <div class="item-summary">Fairness dominates employee evaluation of managers over likability (van Knippenberg) · Leader vulnerability correlates with 66% rise in team trust across 2,000-person survey</div>
+  </div>
+
+  <!-- Emotional Intelligence -->
+  <div class="item">
+    <div class="item-title"><a href="archive/2026-12-12.html#emotional-intelligence">Emotional Intelligence</a></div>
+    <div class="item-meta">APA · Sage Journals · Affective Science</div>
+    <div class="item-summary">APA study: higher ability-EI predicts dampened emotional reactivity in reflective processing stages · Meta-review of 23 studies confirms EI strongly predicts transformational leadership · Metacognitive "monitoring" proposed as EI's core mechanism</div>
+  </div>
+
+  <!-- AI Engineering -->
+  <div class="item">
+    <div class="item-title"><a href="archive/2026-12-12.html#ai-engineering">AI Engineering</a></div>
+    <div class="item-meta">Simon Willison · Matt Pocock</div>
+    <div class="item-summary">Willison: three LLM inflection points in 12 months — coding AI now owns full PRs · datasette-llm 0.3a0 ships LLM CLI inside Datasette · Pocock launches Sandcastle for TypeScript-driven agent workflows after archiving Evalite</div>
+  </div>
+
+  <!-- Jobs -->
+  <div class="item">
+    <div class="item-title"><a href="archive/2026-12-12.html#jobs">Jobs</a></div>
+    <div class="item-meta">SwissDevJobs · freelancermap</div>
+    <div class="item-summary">OnlineDoctor AG hiring Remote Applied AI Engineer (CH, CHF 110–115k) · 189 Swiss IT roles live on SwissDevJobs (45 ML) · AI Engineer freelance contract in Zürich (12-month, on-site)</div>
+  </div>
+
+  <div style="margin-top:16px;">
+    <a href="archive/2026-12-12.html" style="color:var(--accent);font-size:0.9rem;text-decoration:none;font-weight:600;">View full digest →</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════ ARCHIVE ═══════════════════════ -->
+<section id="archive">
+  <h2>Archive</h2>
+  <ul class="archive-list">
+    <li><a href="archive/2026-12-12.html">12 December 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-12-11.html">11 December 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-12-10.html">10 December 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-12-09.html">9 December 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-12-08.html">8 December 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-12-07.html">7 December 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-12-06.html">6 December 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-12-05.html">5 December 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-12-04.html">4 December 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-12-03.html">3 December 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-12-02.html">2 December 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-12-01.html">1 December 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-30.html">30 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-29.html">29 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-28.html">28 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-27.html">27 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-26.html">26 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-25.html">25 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-24.html">24 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-23.html">23 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-22.html">22 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-21.html">21 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-20.html">20 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-19.html">19 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-18.html">18 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-17.html">17 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-16.html">16 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-15.html">15 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-14.html">14 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-13.html">13 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-12.html">12 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-11.html">11 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-10.html">10 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-09.html">9 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-08.html">8 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-07.html">7 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-06.html">6 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-05.html">5 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-04.html">4 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-03.html">3 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-02.html">2 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-11-01.html">1 November 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-31.html">31 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-30.html">30 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-29.html">29 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-28.html">28 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-27.html">27 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-26.html">26 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-25.html">25 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-24.html">24 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-23.html">23 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-22.html">22 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-21.html">21 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-20.html">20 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-19.html">19 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-18.html">18 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-17.html">17 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-16.html">16 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-15.html">15 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-14.html">14 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+    <li><a href="archive/2026-10-13.html">13 October 2026</a><span class="archive-topics">Astronomy · World News · Rugby · Sailing · Lifting · Leadership · EI · AI Engineering · Jobs</span></li>
+  </ul>
+</section>
+
+<footer>
+  Daily digest built automatically each morning at 07:00 CET.
+</footer>
+
 </div>
 </body>
 </html>
